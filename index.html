@@ -21,7 +21,7 @@ a{color:var(--blue)}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(242,242,247,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
-.topbar .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:56px;max-width:1360px}
 .brand{font-weight:700;font-size:16px;white-space:nowrap}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav::-webkit-scrollbar{display:none}
@@ -32,6 +32,8 @@ a{color:var(--blue)}
 .mini{display:flex;gap:10px;font-size:13px;color:var(--sub);white-space:nowrap;opacity:0;transform:translateY(-6px);transition:.35s;pointer-events:none}
 .mini b{color:var(--ink)}
 .mini.show{opacity:1;transform:none}
+.topbar.compact .brand{display:none}
+.nav{min-width:0}
 
 /* ---------- hero (scroll-linked) ---------- */
 .hero{height:190vh;position:relative}
@@ -117,6 +119,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:grab}
 input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid rgba(0,122,255,.4)}
 .res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
+@media (max-width:760px){.wgrid{grid-template-columns:1fr 1fr}}
 .res .kpi{background:var(--bg)}
 .note{font-size:14px;color:var(--sub);margin-top:10px}
 .callout{border-radius:16px;padding:14px 16px;font-size:15px;margin-top:12px}
@@ -274,21 +278,23 @@ footer b{color:var(--ink)}
   <h2 class="title">Which market first? <span class="live">LIVE</span></h2>
   <p class="lede">13 markets that import over $200 m are scored 0–100 on four criteria. Change the weights and watch the ranking and the chosen market move.</p>
   <div class="grid g3">
-    <div class="card reveal">
+    <div class="card reveal" style="grid-column:1/-1">
       <h3>Weights</h3>
       <div class="ctrls" style="margin-bottom:10px">
         <div class="seg" id="preset" role="group" aria-label="Weight preset">
           <button type="button" data-p="base" class="on">Base</button><button type="button" data-p="equal">Equal</button><button type="button" data-p="newmkt">New-market</button>
         </div>
       </div>
+      <div class="wgrid">
       <div class="field"><div class="top"><span>Import value</span><b id="wv-v">30%</b></div><input type="range" min="0" max="60" step="5" id="w-v" value="30"></div>
       <div class="field"><div class="top"><span>5-year growth</span><b id="wv-g">25%</b></div><input type="range" min="0" max="60" step="5" id="w-g" value="25"></div>
       <div class="field"><div class="top"><span>Unit value (price paid)</span><b id="wv-u">20%</b></div><input type="range" min="0" max="60" step="5" id="w-u" value="20"></div>
       <div class="field"><div class="top"><span>India’s share</span><b id="wv-s">25%</b></div><input type="range" min="0" max="60" step="5" id="w-s" value="25"></div>
+      </div>
       <label class="switch"><input type="checkbox" id="foothold" checked> India’s share counts as a foothold</label>
       <p class="note" id="wnote">Weights are normalised to 100%. Switch off to treat a low India share as headroom instead.</p>
     </div>
-    <div class="card reveal" style="grid-column:span 2">
+    <div class="card reveal" style="grid-column:1/-1">
       <div class="ctrls">
         <span class="ctrl-l">Show</span>
         <div class="seg" id="filt" role="group" aria-label="Market filter">
@@ -303,6 +309,7 @@ footer b{color:var(--ink)}
           <tbody></tbody>
         </table>
       </div>
+      <p class="note"><span class="pill p-open">Open</span> checked in Mac Map: Spain directly, and the other EU members share the same EU tariff and steel quota. <span class="pill p-block">Blocked</span> Mexico, up to 50% on flat steel from Jan 2026. <span class="pill p-check">Not checked</span> not looked up in Mac Map for this plan, so tariffs and rules are unknown; Auto never picks these.</p>
       <div id="choiceNote" class="callout good"></div>
     </div>
   </div>
@@ -655,7 +662,7 @@ function onScroll(){
       ralt.style.opacity=Math.max(0,(rp-0.6)/0.4).toFixed(3);
     }
     // mini summary + active nav
-    $("mini").classList.toggle("show",$("summary").getBoundingClientRect().bottom<60);
+    const past=$("summary").getBoundingClientRect().bottom<60;$("mini").classList.toggle("show",past);document.querySelector(".topbar").classList.toggle("compact",past);
     let cur=null;document.querySelectorAll("section.s").forEach(s=>{if(s.getBoundingClientRect().top<vh*0.4)cur=s.id});
     document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
   });
