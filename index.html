@@ -309,14 +309,14 @@ footer b{color:var(--ink)}
           <tbody></tbody>
         </table>
       </div>
-      <p class="note"><span class="pill p-open">Open</span> checked in Mac Map: Spain directly, and the other EU members share the same EU tariff and steel quota. <span class="pill p-block">Blocked</span> Mexico, up to 50% on flat steel from Jan 2026. <span class="pill p-check">Not checked</span> not looked up in Mac Map for this plan, so tariffs and rules are unknown; Auto never picks these.</p>
+      <p class="note">All 13 markets checked in Mac Map for India. <span class="pill p-open">Open</span> 0% tariff and no remedy aimed at India: the EU members (same EU tariff and steel quota as Spain) and Japan. <span class="pill p-block">Blocked</span> Mexico (up to 50% from Jan 2026), Thailand (30%), Türkiye (17%), Indonesia (15% plus import approval) and the USA (anti-dumping and countervailing duties on Indian cold-rolled steel, plus Section 232). Hover a label for the detail.</p>
       <div id="choiceNote" class="callout good"></div>
     </div>
   </div>
   <div class="card reveal" style="margin-top:16px">
     <h3>Robustness check: rank under three weight sets</h3>
     <div class="scroll-x"><table class="tbl" id="robtbl"><thead><tr><th>Market</th><th class="num">Your weights</th><th class="num">Base 30/25/20/25</th><th class="num">Equal 25 each</th><th class="num">New-market 35/30/25/10</th></tr></thead><tbody></tbody></table></div>
-    <p class="note">Mexico tops every weight set on demand but fails the access test (up to 50% tariff from Jan 2026), so the plan goes to the best market that is open.</p>
+    <p class="note">Mexico tops every weight set on demand but fails the access test (up to 50% tariff from Jan 2026), so the plan goes to the best market that is open. Of the 13 markets, only the EU members and Japan pass.</p>
   </div>
 </section>
 
@@ -409,7 +409,7 @@ footer b{color:var(--ink)}
   <div class="grid g2">
     <div class="card reveal">
       <div class="ctrls"><h3 style="margin:0">Tariffs, HS 720917</h3><span class="ctrl-l" style="margin-left:auto">Into</span>
-        <select class="sel" id="tmkt" aria-label="Tariff market"><option value="es">Spain (Mac Map 2026)</option><option value="mx">Mexico (Mac Map 2022)</option></select></div>
+        <select class="sel" id="tmkt" aria-label="Tariff market"><option value="es">Spain (Mac Map 2026)</option><option value="mx">Mexico (Mac Map 2022)</option><option value="th">Thailand (Mac Map 2021)</option><option value="jp">Japan (Mac Map 2026)</option><option value="tr">Türkiye (Mac Map 2026)</option><option value="us">USA (Mac Map 2026)</option><option value="id">Indonesia (Mac Map 2026)</option></select></div>
       <table class="tbl" id="ttbl"><thead><tr><th>Exporter</th><th class="num">MFN</th><th>Preferential / note</th></tr></thead><tbody></tbody></table>
       <p class="note" id="tnote"></p>
     </div>
@@ -463,7 +463,7 @@ footer b{color:var(--ink)}
 </main>
 
 <footer class="wrap">
-  <p><b>Sources:</b> ITC Trade Map (HS 720917, 2025: exporters, importers, India’s markets, rivals’ markets, all-product totals); ITC Market Access Map (Spain 2026: tariffs, trade remedies, regulatory requirements for India and Korea; Mexico 2022). EU Regulation 2026/1384 (steel tariff quotas, 50% out-of-quota duty) and reports on Mexico’s January 2026 tariff decree fill gaps not shown in free Mac Map. Costs, capacity and fixed costs are the plan’s own assumptions.</p>
+  <p><b>Sources:</b> ITC Trade Map (HS 720917, 2025: exporters, importers, India’s markets, rivals’ markets, all-product totals); ITC Market Access Map (Spain 2026: tariffs, trade remedies, regulatory requirements for India and Korea; Mexico 2022; Thailand 2021; Japan, Türkiye, USA and Indonesia 2026, all for India). EU Regulation 2026/1384 (steel tariff quotas, 50% out-of-quota duty) and reports on Mexico’s January 2026 tariff decree fill gaps not shown in free Mac Map. Costs, capacity and fixed costs are the plan’s own assumptions.</p>
   <p>Dwaipayan Mahalanobis (DM271024) · Trade Analytics individual assignment · Export Business Model · Great Lakes Institute of Management, Chennai</p>
 </footer>
 
@@ -474,16 +474,16 @@ footer b{color:var(--ink)}
 const M=[
  {n:"Mexico",imp:496.288,g:-2,uv:963.8,sh:0,iuv:null,eu:false,acc:"block",an:"Up to 50% on flat steel from Jan 2026 (no FTA with India)"},
  {n:"Belgium",imp:360.684,g:-9,uv:816.1,sh:9.02,iuv:652.2,eu:true,acc:"open",an:"0% MFN · EU steel quota"},
- {n:"Thailand",imp:343.011,g:-8,uv:683.6,sh:0,iuv:null,eu:false,acc:"check",an:"Not checked in Mac Map"},
+ {n:"Thailand",imp:343.011,g:-8,uv:683.6,sh:0,iuv:null,eu:false,acc:"block",an:"30% MFN tariff (Mac Map 2021) and 10 Thai steel-standard rules"},
  {n:"Germany",imp:312.846,g:-2,uv:864.0,sh:0.65,iuv:null,eu:true,acc:"open",an:"0% MFN · EU steel quota"},
  {n:"France",imp:307.476,g:-7,uv:782.5,sh:0,iuv:null,eu:true,acc:"open",an:"0% MFN · EU steel quota"},
  {n:"Italy",imp:293.197,g:-13,uv:753.9,sh:24.22,iuv:666.8,eu:true,acc:"open",an:"0% MFN · EU steel quota"},
- {n:"Japan",imp:271.009,g:-4,uv:694.4,sh:0.01,iuv:null,eu:false,acc:"check",an:"Not checked in Mac Map"},
- {n:"Türkiye",imp:268.416,g:-9,uv:637.5,sh:0,iuv:null,eu:false,acc:"check",an:"Not checked in Mac Map"},
- {n:"USA",imp:265.427,g:-18,uv:865.1,sh:0.01,iuv:null,eu:false,acc:"check",an:"Not checked in Mac Map"},
+ {n:"Japan",imp:271.009,g:-4,uv:694.4,sh:0.01,iuv:null,eu:false,acc:"open",an:"0% MFN, no trade remedies (Mac Map 2026); no rules data"},
+ {n:"Türkiye",imp:268.416,g:-9,uv:637.5,sh:0,iuv:null,eu:false,acc:"block",an:"17% MFN tariff (Mac Map 2026)"},
+ {n:"USA",imp:265.427,g:-18,uv:865.1,sh:0.01,iuv:null,eu:false,acc:"block",an:"Anti-dumping and countervailing duties on Indian cold-rolled steel, plus Section 232"},
  {n:"Spain",imp:240.268,g:-3,uv:635.6,sh:25.02,iuv:635.6,eu:true,acc:"open",an:"0% MFN · EU steel quota (Mac Map 2026)",uvNote:"Spain reports no quantities: India’s price to Spain used"},
  {n:"Poland",imp:225.511,g:-12,uv:872.7,sh:0.02,iuv:null,eu:true,acc:"open",an:"0% MFN · EU steel quota"},
- {n:"Indonesia",imp:214.230,g:-5,uv:713.5,sh:0,iuv:null,eu:false,acc:"check",an:"Not checked in Mac Map"},
+ {n:"Indonesia",imp:214.230,g:-5,uv:713.5,sh:0,iuv:null,eu:false,acc:"block",an:"15% MFN tariff plus import approval and local-production licensing (Mac Map 2026)"},
  {n:"Netherlands",imp:212.575,g:-14,uv:766.7,sh:0,iuv:null,eu:true,acc:"open",an:"0% MFN · EU steel quota"}
 ];
 const INDIA_WORLD_UV=653.2;
@@ -617,9 +617,15 @@ function setV(id,t,v){const e=$(id);e.textContent=t;e.classList.toggle("neg",v<0
 function renderTariff(){
   const es=[["India","0%","None needed · EU quota then 50%"],["Korea (rival)","0%","0% under EU–Korea FTA · same quota rules"],["Germany (rival)","—","0% inside the EU single market"]];
   const mx=[["India","15%","No FTA · raised to as much as 50% from Jan 2026"],["Korea (rival)","15%","No FTA with Mexico · same 2026 hike applies"],["Germany (rival)","15%","0% preference under the EU–Mexico agreement"]];
-  const v=$("tmkt").value,d=v==="es"?es:mx;
+  const T={es:[es,"Spain: tariff year 2026. India’s 9 non-tariff measures match Korea’s, so the contest is on price and quota, not tariffs."],mx:[mx,"Mexico: free Mac Map holds the 2022 tariff only; the 2026 decree is why Mexico fails the access test. Korea and Germany rows were not checked in Mac Map: they show Mexico’s MFN rate and each country’s trade-deal status."],
+   th:[[["India","30%","No preference shown · no trade remedies"]],"Thailand: tariff year 2021. 12 measures, of which 10 are Thai Industrial Standards (TISI) rules on labelling, quality, testing, certification and inspection of cold-rolled steel."],
+   jp:[[["India","0%","No trade remedies"]],"Japan: tariff year 2026. Mac Map has no regulatory data for this line, so rules are unknown rather than zero."],
+   tr:[[["India","17%","No preference shown · no trade remedies"]],"Türkiye: tariff year 2026. No regulatory data in Mac Map. A 17% duty is about three times the plan’s margin."],
+   us:[[["India","0%","Anti-dumping (A-533-865) and countervailing (C-533-866) duties on Indian cold-rolled, since 25/08/22"],["India","—","Section 232 steel tariff (from 06/04/26) and Section 301 duties (from 24/07/26)"]],"USA: tariff year 2026. A 0% tariff hides two duties aimed at Indian cold-rolled steel. 8 measures, none specific to cold-rolled coil."],
+   id:[[["India","15%","No preference shown · no trade remedies"]],"Indonesia: tariff year 2026. 2 measures: import approval for iron and steel (B140) and licensing linked to local production (E113)."]};
+  const v=$("tmkt").value,d=T[v][0];
   $("ttbl").querySelector("tbody").innerHTML=d.map(r=>`<tr${r[0]==="India"?' class="chosen"':""}><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join("");
-  $("tnote").textContent=v==="es"?"Spain: tariff year 2026. India’s 9 non-tariff measures match Korea’s, so the contest is on price and quota, not tariffs.":"Mexico: free Mac Map holds the 2022 tariff only; the 2026 decree is why Mexico fails the access test. Korea and Germany rows were not checked in Mac Map: they show Mexico’s MFN rate and each country’s trade-deal status.";
+  $("tnote").textContent=T[v][1];
 }
 
 // ---------- reset ----------
